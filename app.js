@@ -2,8 +2,9 @@
 const $=id=>document.getElementById(id), N=Numprint;
 let mode='manual',idx=0,answers=['','',''],example=false,current=null,controller=null;
 let batch=Rounds.plan(),local=[];
-const lite=()=>$('engine').value==='lite', demoCounts=[218,233,247];
+const lite=()=>$('engine').value==='lite', demoPlan=Rounds.plan(NumprintData.demoMeta.seed);
 let qty=batch.map(q=>q.count);
+const demoLanguages={de:'德语',pt:'葡萄牙语',ru:'俄语'};
 const names={zh:'中',en:'英',de:'德',ja:'日',es:'西',pt:'葡',it:'意',ko:'韩',fr:'法',vi:'越',ru:'俄'};
 function batchInfo(){
   $('langs').textContent=batch.map(x=>names[x.lang]+' '+x.count).join(' / ');
@@ -63,9 +64,10 @@ function count(){
   });
 }
 function select(i){
-  idx=i;batchInfo();$('qty').value=example?demoCounts[i]:qty[i];$('qty').disabled=example;
+  idx=i;batchInfo();$('qty').value=example?demoPlan[i].count:qty[i];$('qty').disabled=example;
   $('qty').parentElement.hidden=lite();$('answer').value=answers[i];
-  $('prompt').textContent=example?'演示使用已入库的 Muse 回答，仅供预览。点击「清空全部」开始实测。':batch[i].prompt;
+  $('prompt').textContent=example?
+    `Codex 实测回放 · ${demoLanguages[demoPlan[i].lang]}题 · ${demoPlan[i].count} 个数。三组回答来自同一对话，可能互相影响。`:batch[i].prompt;
   $('copy').hidden=example;$('answer').readOnly=example;
   $('hint').textContent=example?'只读示例 · 点击「清空全部」开始自己的检测。':'每组用新对话作答。粘贴其他题目的回答时，请填原题要求的数量。';
   count();
@@ -96,7 +98,7 @@ function show(title,html){$('title').textContent=title;$('body').innerHTML=html;
 $('close').onclick=()=>$('dialog').close();
 $('home').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 $('method').onclick=$('help').onclick=()=>show('使用说明与数据来源',`
-<h3>怎样和原站比较</h3><p>将同一模型的三次回答分别粘贴进来，每组填入原题要求的数字个数。用相同回答和题量才能比较评分器。独立采样时每题开新对话，并关闭代码工具。演示只使用固定的公开样本。</p>
+<h3>怎样和原站比较</h3><p>将同一模型的三次回答分别粘贴进来，每组填入原题要求的数字个数。用相同回答和题量才能比较评分器。独立采样时每题开新对话，并关闭代码工具。演示回放 Codex 在同一对话中对德语、葡萄牙语和俄语题的原始回答。</p>
 <h3>原站评分</h3><p>内置 <a href="https://github.com/Ikaleio/dubias/tree/1768216c06124702992b2b1748c87a50a7359bbb" target="_blank" rel="noreferrer">Dubias 1768216</a> 的代码和参数，覆盖 84 个标签、4,069 条参考回答。比较数字的频率、位置和顺序，完整三组会对前四名重新排序。少于三组只给排名。前两名相差不足 10 个百分点时提示难以区分。库外模型也可能得到高分。</p>
 <h3>输入与采样</h3><p>从 11 种语言选三种，每题要求 292–332 个数。按原题要求截取数字，每组有效数字至少达到题量的 55% 且不少于 80 个。若各组高度重合则停止合并。API 仅向填写的目标发送三个独立请求，可能产生费用。</p>
 <h3>本地复测</h3><p>在 Dubias 公开留出的 168 组完整测试中，默认版首选命中 156 组。旧版按同一题量和解析方式处理后命中 143 组。对其他平台和新版本的准确率仍需单独验证。</p>
@@ -141,8 +143,8 @@ function enroll(texts){
   };
 }
 function render(texts,source){
-  const plan=source==='API'?batch:batch.flatMap((q,i)=>answers[i].trim()?[{...q,count:qty[i]}]:[]);
-  const counts=source==='示例'?demoCounts:plan.map(q=>q.count);
+  const plan=source==='示例'?demoPlan:source==='API'?batch:batch.flatMap((q,i)=>answers[i].trim()?[{...q,count:qty[i]}]:[]);
+  const counts=plan.map(q=>q.count);
   const r=lite()?N.analyze(texts,Bank,local):Engine.summary(texts,counts);
   if(!lite()){
     r.stats=N.summarize(r.rows);delete r.rows;
@@ -151,11 +153,12 @@ function render(texts,source){
     if(r.leadPercentagePoints==null)r.warnings.push('不足三组，只显示排名。');
     else if(r.leadPercentagePoints<10)r.warnings.push('前两名相差不到 10 个百分点，难以区分。');
   }else{r.engine='Numprint v2.1';r.warnings.push('轻量版使用旧评分方法。');}
-  if(source==='API')r.plan=batch;
+  if(source==='API'||source==='示例')r.plan=plan;
+  if(source==='示例')r.example=NumprintData.demoMeta;
   current=r;error();$('empty').hidden=true;$('report').hidden=false;
-  $('state').textContent=source==='示例'?'示例 · 非实时':r.rounds.length<3?'初步结果':r.leadPercentagePoints<10?'难以区分':'已完成';
+  $('state').textContent=source==='示例'?'固定演示':r.rounds.length<3?'初步结果':r.leadPercentagePoints<10?'难以区分':'已完成';
   const a=r.stats.digits,b=r.reference.digits,max=Math.max(...a,...b);
-  $('report').innerHTML=`<p>${source==='示例'?'固定演示 · 未测当前助手 · 原标签 muse-ember-1.1':r.engine+' · 行为最接近'}</p><h3>${esc(r.top[0].name)}</h3>
+  $('report').innerHTML=`<p>${source==='示例'?'Codex 实测回放 · 行为最接近':r.engine+' · 行为最接近'}</p><h3>${esc(r.top[0].name)}</h3>
   <p>${r.votes} / ${r.rounds.length} 组首选一致 · 共比较 ${r.candidates} 个候选</p>
   ${r.warnings.map(w=>'<p class="warn">'+esc(w)+'</p>').join('')}
   <div class="ranking"><div class="row"><p>候选排名</p><p>库内概率</p></div>

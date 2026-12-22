@@ -15,7 +15,7 @@ path.replace(DIST/'Numprint-Desk.html')
 # Only local detection and reporting go into the portable skill.
 members = [Path('SKILL.md'),Path('agents/openai.yaml')]
 members += [Path('data')/f for f in (
-    'NOTICE-Dubias.txt','challenges.json','desk.html','example.jsonl',
+    'NOTICE-Dubias.txt','challenges.json','desk.html','example.jsonl','example-meta.json',
     'meta.json','prompts.json','report.html','shared_detector.bin')]
 members += [Path('scripts')/f for f in (
     'desk.cjs','desk.py','detect.cjs','detect.py','dubias.js','engine.js',

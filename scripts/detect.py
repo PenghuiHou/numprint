@@ -125,7 +125,7 @@ def main():
     if mode=='demo':
         if args or counts:
             raise ValueError('演示模式不接受外部样本。')
-        counts=[218,233,247]
+        counts=[q['count'] for q in plan(read_data('example-meta.json')['seed'])]
         texts=(DATA/'example.jsonl').read_text(encoding='utf8').splitlines()
     elif args:
         texts = [Path(p).read_text(encoding='utf-8-sig') for p in args]

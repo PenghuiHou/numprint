@@ -37,11 +37,11 @@ function main(){
  if(seed&&(raw||mode!=='self'))throw Error('--seed 只适用于自测，不能与 --counts 同用。');
  const counts=seed?plan(Number(seed)).map(x=>x.count):raw?.split(',').map(Number)||[];
  if(args.some(x=>x.startsWith('--')))throw Error('存在重复或无效参数。');
- if(mode==='demo'&&(args.length||counts.length))throw Error('演示模式只使用固定公开样本。');
+ if(mode==='demo'&&(args.length||counts.length))throw Error('演示模式只使用固定的 Codex 实测样本。');
  if(!args.length&&process.stdin.isTTY&&mode!=='demo')throw Error('请传入三行数字数组或提供回答文件。');
  const texts=mode==='demo'?fs.readFileSync(path.join(__dirname,'../data/example.jsonl'),'utf8').trim().split(/\r?\n/):
    args.length?args.map(p=>fs.readFileSync(p,'utf8')):fs.readFileSync(0,'utf8').split(/\r?\n/).filter(s=>s.trim());
- console.log(render(texts,mode,mode==='demo'?[218,233,247]:counts,out,reportOnly));
+ console.log(render(texts,mode,mode==='demo'?plan(require('../data/example-meta.json').seed).map(q=>q.count):counts,out,reportOnly));
 }
 module.exports=render;
 if(require.main===module)try{main();}catch(e){console.error('Numprint 检测失败。'+e.message);process.exitCode=1;}

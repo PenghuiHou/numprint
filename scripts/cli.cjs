@@ -17,7 +17,8 @@ async function main(){
   if(cmd==='demo'){
     if(args.length)throw Error('演示不接受外部样本。');
     texts=fs.readFileSync(require('node:path').join(__dirname,'../data/example.jsonl'),'utf8').trim().split(/\r?\n/);
-    counts=[218,233,247];
+    batch=R.plan(require('../data/example-meta.json').seed);
+    counts=batch.map(q=>q.count);
   }
   else if(cmd==='prompts') return console.log(JSON.stringify(batch,null,2));
   else if(cmd==='files') texts=args.map(f=>fs.readFileSync(f,'utf8'));
@@ -41,7 +42,7 @@ async function main(){
     return;
   }
   const {rows,...report}=engine.summary(texts,counts);
-  if(cmd==='demo')report.warnings.unshift('演示 · 未测当前助手。公开样本原标签为 muse-ember-1.1。');
+  if(cmd==='demo')report.warnings.unshift('Codex 实测回放。三组回答来自同一对话，未对当前助手采样。');
   if(cmd==='self') report.warnings.unshift('自测的三组回答来自同一上下文，可能相互影响，合并概率可能偏高。');
   console.log(JSON.stringify({source:cmd,batch,...report},null,2));
 }

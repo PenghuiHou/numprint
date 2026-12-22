@@ -25,7 +25,7 @@ def present(scores, rounds, mode, notes, out=None, lite=False, report_only=False
     votes = sum(row[0] == name for row in rounds)
     other = "—" if partial else pct(sum(v for _,v in scores[3:]))
     rest = len(scores)-3
-    source = {'self':'同一对话自测', 'files':'已有样本', 'demo':'演示 · 未测当前助手', 'api':'API 检测'}[mode]
+    source = {'self':'同一对话自测', 'files':'已有样本', 'demo':'Codex 实测回放', 'api':'API 检测'}[mode]
     source=('Numprint 轻量版 · ' if lite else 'Dubias 1768216 · ')+source
     status = '初步结果' if partial else '难以区分' if gap<10 else '结果分散' if p<.5 else '初步结果' if n<3 else '已完成'
     headline = f'{name} 与 {nxt} 难以区分' if not partial and gap<10 else f'最接近 {name}'
@@ -38,7 +38,7 @@ def present(scores, rounds, mode, notes, out=None, lite=False, report_only=False
     if not lite and n>1: how='完整三组会对初排前四名再次比较。单组结果只给排名，不估计概率。'
     caution = '同一对话的样本可能互相影响。' if mode=='self' else ''
     if mode=='demo':
-        notes.append('演示回答已收录于参考库，原标签为 muse-ember-1.1，分数仅供预览')
+        notes.append('固定演示。三组回答来自 Codex 的同一对话，未对当前助手采样')
     if n==3 and not votes:
         notes.append('综合第一名没有获得任何一组的单独首选，建议用独立对话复核')
         status='逐组首选不一致'

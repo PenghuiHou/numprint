@@ -9,7 +9,7 @@ function present(scores,rounds,mode,notes,out,reportOnly=false){
   const top=scores.slice(0,3),[{name,p},second]=top;
   const gap=(p-second.p)*100,n=rounds.length,votes=rounds.filter(r=>r.name===name).length;
   const other=p==null?'—':pct(scores.slice(3).reduce((s,c)=>s+c.p,0)),rest=scores.length-3;
-  const source='Dubias 1768216 · '+{self:'同一对话自测',files:'已有样本',demo:'演示 · 未测当前助手',api:'API 检测',replay:'公开评测回放 · 未测当前助手'}[mode];
+  const source='Dubias 1768216 · '+{self:'同一对话自测',files:'已有样本',demo:'Codex 实测回放',api:'API 检测',replay:'公开评测回放 · 未测当前助手'}[mode];
   const status=n===3&&!votes?'逐组首选不一致':p==null?'初步结果':gap<10?'难以区分':p<.5?'结果分散':n<3?'初步结果':'已完成';
   const headline=p!=null&&gap<10?`${name} 与 ${second.name} 难以区分`:`最接近 ${name}`;
   const shownGap=Number((p*100).toFixed(2))-Number((second.p*100).toFixed(2));
@@ -18,7 +18,7 @@ function present(scores,rounds,mode,notes,out,reportOnly=false){
   if(n>1)lead+=votes===n?` · ${n} 组均将 ${name} 排在第一`:` · ${votes}/${n} 组将 ${name} 排在第一`;
   const how=n>1?'完整三组会对初排前四名再次比较。单组结果只给排名，不估计概率。':'只分析了 1 组，建议另开对话再测 2 组。';
   const caution=mode==='self'?'同一对话的样本可能互相影响。':'';
-  if(mode==='demo')notes.push('演示回答已收录于参考库，原标签为 muse-ember-1.1，分数仅供预览');
+  if(mode==='demo')notes.push('固定演示。三组回答来自 Codex 的同一对话，未对当前助手采样');
   if(n===3&&!votes)notes.push('综合第一名没有获得任何一组的单独首选，建议用独立对话复核');
   const warning=notes.join('。')+(notes.length?'。':'');
   const lines=[`### Numprint · ${source}（${scores.length} 个候选）`,'',

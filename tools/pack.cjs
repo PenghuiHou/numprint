@@ -3,6 +3,7 @@ const fs=require('node:fs'),path=require('node:path');
 const read=name=>fs.readFileSync(path.resolve(__dirname,'..',name),'utf8');
 const data={};
 for(const key of ['meta','prompts','challenges','digits']) data[key==='prompts'?'classic':key]=JSON.parse(read('data/'+key+'.json'));
+data.demoMeta=JSON.parse(read('data/example-meta.json'));
 data.demo=read('data/example.jsonl').trim().split(/\r?\n/);
 data.binary=fs.readFileSync(path.resolve(__dirname,'../data/shared_detector.bin')).toString('base64');
 fs.writeFileSync(path.resolve(__dirname,'../scripts/embedded.js'),'const NumprintData='+JSON.stringify(data)+';');
