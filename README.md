@@ -7,11 +7,11 @@
 <p align="center">让模型选三组数字，看看它的选数习惯最接近哪些参考模型。</p>
 
 <p align="center">
-  <a href="https://github.com/penghuihou8-afk/numprint/releases/download/v3.2.0/numprint.zip"><strong>下载 Agent Skill</strong></a>
+  <a href="https://github.com/penghuihou8-afk/numprint/raw/refs/heads/downloads-v3.2.0/numprint.zip"><strong>下载 Agent Skill</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/penghuihou8-afk/numprint/releases/download/v3.2.0/Numprint-Desk.html"><strong>下载快速检测台</strong></a>
+  <a href="https://github.com/penghuihou8-afk/numprint/archive/refs/heads/downloads-v3.2.0.zip"><strong>下载本地网页整包</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/penghuihou8-afk/numprint/releases/download/v3.2.0/Numprint.html"><strong>下载完整版网页</strong></a>
+  <a href="https://github.com/penghuihou8-afk/numprint/tree/downloads-v3.2.0"><strong>浏览所有下载文件</strong></a>
 </p>
 
 Numprint 比较语言模型在选数时表现出的偏好，例如常选哪些数、它们出现在什么位置、相邻数字如何变化。它会把回答与 **84 个模型标签、4,069 条参考回答**进行比对，给出候选排名和库内概率。
@@ -24,11 +24,13 @@ Numprint 比较语言模型在选数时表现出的偏好，例如常选哪些�
 
 | 你想做什么 | 用哪个版本 | 需要准备什么 | 得到什么 |
 | --- | --- | --- | --- |
-| 在 Agent 里一句话自测 | [Agent Skill](https://github.com/penghuihou8-afk/numprint/releases/download/v3.2.0/numprint.zip) | 支持本地脚本和文件交付的 Agent | 一份可展开全部排名的 HTML 报告 |
-| 一次粘贴三组回答 | [快速检测台](https://github.com/penghuihou8-afk/numprint/releases/download/v3.2.0/Numprint-Desk.html) | 浏览器和三组数字 | 排名、逐组结果，可打印为 PDF |
-| 分开测试三次或比较已有回答 | [完整版网页](https://github.com/penghuihou8-afk/numprint/releases/download/v3.2.0/Numprint.html) | 每组的原题数量和对应回答 | 排名、分布图、可导出的 JSON |
+| 在 Agent 里一句话自测 | [Agent Skill](https://github.com/penghuihou8-afk/numprint/raw/refs/heads/downloads-v3.2.0/numprint.zip) | 支持本地脚本和文件交付的 Agent | 一份可展开全部排名的 HTML 报告 |
+| 一次粘贴三组回答 | [快速检测台](https://github.com/penghuihou8-afk/numprint/raw/refs/heads/downloads-v3.2.0/Numprint-Desk.html) | 浏览器和三组数字 | 排名、逐组结果，可打印为 PDF |
+| 分开测试三次或比较已有回答 | [完整版网页](https://github.com/penghuihou8-afk/numprint/raw/refs/heads/downloads-v3.2.0/Numprint.html) | 每组的原题数量和对应回答 | 排名、分布图、可导出的 JSON |
 
-Skill 自测和网页手动模式都无需配置 API Key。两个网页均可下载后双击打开，评分在本地完成。第一次体验可以打开完整版，点击右上角的 **演示 · 固定样本**。
+**首次使用建议[下载整包 ZIP](https://github.com/penghuihou8-afk/numprint/archive/refs/heads/downloads-v3.2.0.zip)**，解压后双击 `Numprint-Desk.html` 或 `Numprint.html`。整包内也有可单独导入的 `numprint.zip` 和校验清单。单独点开 HTML 链接时，部分浏览器会显示源码，请右键选择「链接另存为」并保留 `.html` 后缀。
+
+Skill 自测和网页手动模式都无需配置 API Key，评分在本地完成。第一次体验可以打开完整版，点击右上角的 **演示 · 固定样本**。
 
 ## 在 Agent 中自测
 
@@ -110,7 +112,7 @@ node --test tests/core.test.cjs tests/report.test.cjs
 python3 tools/release.py
 ```
 
-生成的 `dist/` 包含 `numprint.zip`、`Numprint-Desk.html`、`Numprint.html` 和 `SHA256SUMS.txt`。仓库中的 `index.html` 是开发模板，先构建或直接使用 [Releases](https://github.com/penghuihou8-afk/numprint/releases) 中的独立 HTML。
+生成的 `dist/` 包含 `numprint.zip`、`Numprint-Desk.html`、`Numprint.html` 和 `SHA256SUMS.txt`。仓库中的 `index.html` 是开发模板，先构建或直接使用[整包](https://github.com/penghuihou8-afk/numprint/archive/refs/heads/downloads-v3.2.0.zip)中的独立 HTML。
 
 若要复核评分结果，将下方固定版本的 Dubias 源码放在本地，然后在 Numprint 根目录运行以下命令。
 
