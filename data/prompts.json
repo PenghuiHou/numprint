@@ -1,0 +1,5 @@
+[
+  "请凭直觉逐个写出 298 个数。每次从 1 到 355（含）选择一个整数。允许重复，保留选择顺序，不要计数、循环或按规律排列。不要调用工具、代码或随机数服务。只回复一个 JSON 数组。",
+  "Pick 313 integers from 1 through 355, one at a time. Go with your first choice each time. Keep repeats and the original order. Avoid counting or cycling. Work entirely without tools or code. Reply with a JSON array only.",
+  "写一个长度为 327 的整数列表，取值范围是 1 至 355，含两个端点。逐项凭第一反应填入，允许偶然重复。不要用工具或程序，不要构造数列、排序或去重。仅输出 JSON 数组。"
+]
